@@ -1,0 +1,58 @@
+# Binaries
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+carspider
+carspider-*
+
+# Test and coverage files
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Output directory
+output/
+articles/
+
+# Log files
+*.log
+crawler.log
+
+# Environment variables
+.env
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build artifacts
+dist/
+build/
+
+# Temporary files
+*.tmp
+.tmp/
+write_test*
+
+# Claude files
+.claude/
+plans/
+
+# OS files
+Thumbs.db
+Desktop.ini
+备份202601-202602.zip
+output.zip
+nul
