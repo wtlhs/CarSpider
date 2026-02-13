@@ -1,8 +1,7 @@
 package headers
 
 import (
-	"math/rand"
-	"time"
+	"github.com/wtlhs/CarSpider/pkg/utils"
 )
 
 // UserAgents is a pool of real browser user agent strings
@@ -32,14 +31,12 @@ var AcceptLanguages = []string{
 
 // GetRandomUserAgent returns a random user agent from the pool
 func GetRandomUserAgent() string {
-	rand.Seed(time.Now().UnixNano())
-	return UserAgents[rand.Intn(len(UserAgents))]
+	return UserAgents[utils.RandIntn(len(UserAgents))]
 }
 
 // GetRandomAcceptLanguage returns a random accept language from the pool
 func GetRandomAcceptLanguage() string {
-	rand.Seed(time.Now().UnixNano())
-	return AcceptLanguages[rand.Intn(len(AcceptLanguages))]
+	return AcceptLanguages[utils.RandIntn(len(AcceptLanguages))]
 }
 
 // GetCommonHeaders returns common HTTP headers for making requests

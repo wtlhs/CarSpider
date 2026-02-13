@@ -3,7 +3,6 @@ package utils
 import (
 	"fmt"
 	"math"
-	"math/rand"
 	"time"
 )
 
@@ -89,8 +88,8 @@ func calculateBackoff(attempt int, baseDelay time.Duration) time.Duration {
 	// Exponential backoff: 2^attempt * baseDelay
 	expBackoff := math.Pow(2, float64(attempt)) * float64(baseDelay)
 
-	// Add random jitter (±20%)
-	jitter := expBackoff * 0.2 * (rand.Float64()*2 - 1)
+	// Add random jitter (±20%) using thread-safe random
+	jitter := expBackoff * 0.2 * (RandFloat64()*2 - 1)
 
 	delay := time.Duration(expBackoff + jitter)
 	if delay < 0 {
@@ -102,7 +101,7 @@ func calculateBackoff(attempt int, baseDelay time.Duration) time.Duration {
 
 // RandomDelay returns a random delay between min and max
 func RandomDelay(min, max time.Duration) time.Duration {
-	nanos := min.Nanoseconds() + rand.Int63n(max.Nanoseconds()-min.Nanoseconds())
+	nanos := min.Nanoseconds() + RandInt63n(max.Nanoseconds()-min.Nanoseconds())
 	return time.Duration(nanos)
 }
 

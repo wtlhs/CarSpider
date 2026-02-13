@@ -1,5 +1,5 @@
 module github.com/wtlhs/CarSpider
 
-go 1.21
+go 1.24.0
 
-require golang.org/x/net v0.23.0
+require golang.org/x/net v0.50.0
